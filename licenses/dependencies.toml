@@ -1,0 +1,246 @@
+# Reviewed licenses of every distribution this package installs, at runtime and with the
+# extras named in `checked_extras`. tests/test_dependency_licenses.py reads this file.
+#
+# The bar: any use, commercial work included, must be free. Copyleft licenses (LGPL, GPL,
+# MPL) pass. A license that limits use itself (non-commercial, evaluation only) fails.
+#
+# Each entry was read from the upstream project at `audited_version`, on Windows x86-64
+# wheels, on 2026-12-01. `declared` is the license the installed metadata states; the test
+# fails when it changes, when a distribution is not listed here, or when one listed under
+# [restricted] is installed. A new version with the same declared license passes, so a
+# component newly bundled inside a known wheel is not caught by this test.
+
+package = "eedesignpanels"
+checked_extras = ["verify"]
+
+[restricted.casadi]
+reason = "The wheel ships METIS 4.0.3 (libcoinmetis-2.dll), whose license allows commercial use only for evaluation."
+evidence = "https://github.com/casadi/casadi/blob/3.8.1/misc/metis-external/metis-4.0/LICENSE (shipped as casadi/include/licenses/metis-external/metis-4.0/LICENSE)"
+
+[restricted.cadquery]
+reason = "`import cadquery` loads casadi (see casadi)."
+evidence = "https://github.com/CadQuery/cadquery/blob/v2.8.0/cadquery/occ_impl/solver.py#L17"
+
+[reviewed."aiofiles"]
+declared = "License :: OSI Approved :: Apache Software License"
+license = "Apache-2.0"
+audited_version = "25.1.0"
+evidence = "https://pypi.org/project/aiofiles/25.1.0/"
+source = "license file in the aiofiles 25.1.0 wheel"
+
+[reviewed."annotated-types"]
+declared = "MIT"
+license = "MIT"
+audited_version = "0.8.0"
+evidence = "https://github.com/annotated-types/annotated-types"
+source = "license file in the annotated-types 0.8.0 wheel"
+
+[reviewed."blinker"]
+declared = "License :: OSI Approved :: MIT License"
+license = "MIT"
+audited_version = "1.9.0"
+evidence = "https://pypi.org/project/blinker/1.9.0/"
+source = "license file in the blinker 1.9.0 wheel"
+
+[reviewed."click"]
+declared = "BSD-3-Clause"
+license = "BSD-3-Clause"
+audited_version = "8.5.1"
+evidence = "https://pypi.org/project/click/8.5.1/"
+source = "license file in the click 8.5.1 wheel"
+
+[reviewed."eedesigncore"]
+declared = "License :: OSI Approved :: GNU General Public License v3 or later (GPLv3+)"
+license = "GPL-3.0-or-later"
+audited_version = "0.38.0"
+evidence = "https://github.com/eedesignpro/eedesigncore/blob/v0.38.0/LICENSE"
+source = "our own package; it ports KiCad C++ and ships KiCad newstroke font data"
+
+[reviewed."flask"]
+declared = "BSD-3-Clause"
+license = "BSD-3-Clause"
+audited_version = "3.1.3"
+evidence = "https://pypi.org/project/flask/3.1.3/"
+source = "license file in the flask 3.1.3 wheel"
+
+[reviewed."gerbonara"]
+declared = "Apache-2.0"
+license = "Apache-2.0"
+audited_version = "1.6.3"
+evidence = "https://git.jaseg.de/gerbonara.git/plain/LICENSE?h=v1.6.3"
+source = "upstream license file at the audited version"
+bundled = [
+    "Font Awesome 'download' icon in gerbonara/cad/protoserve_data/protoserve.html: labelled Pro, but its path is identical to Font Awesome Free 6.4.0 svgs/solid/download.svg, CC-BY-4.0",
+    "KiCad newstroke font source: GPL-2.0-or-later AND MIT AND OFL-1.1",
+]
+
+[reviewed."h11"]
+declared = "License :: OSI Approved :: MIT License"
+license = "MIT"
+audited_version = "0.16.0"
+evidence = "https://pypi.org/project/h11/0.16.0/"
+source = "license file in the h11 0.16.0 wheel"
+
+[reviewed."h2"]
+declared = "MIT"
+license = "MIT"
+audited_version = "4.4.1"
+evidence = "https://pypi.org/project/h2/4.4.1/"
+source = "license file in the h2 4.4.1 wheel"
+
+[reviewed."hpack"]
+declared = "MIT"
+license = "MIT"
+audited_version = "4.2.0"
+evidence = "https://pypi.org/project/hpack/4.2.0/"
+source = "license file in the hpack 4.2.0 wheel"
+
+[reviewed."hypercorn"]
+declared = "License :: OSI Approved :: MIT License"
+license = "MIT"
+audited_version = "0.18.0"
+evidence = "https://pypi.org/project/hypercorn/0.18.0/"
+source = "license file in the hypercorn 0.18.0 wheel"
+
+[reviewed."hyperframe"]
+declared = "License :: OSI Approved :: MIT License"
+license = "MIT"
+audited_version = "6.1.0"
+evidence = "https://pypi.org/project/hyperframe/6.1.0/"
+source = "license file in the hyperframe 6.1.0 wheel"
+
+[reviewed."itsdangerous"]
+declared = "License :: OSI Approved :: BSD License"
+license = "BSD-3-Clause"
+audited_version = "2.2.0"
+evidence = "https://pypi.org/project/itsdangerous/2.2.0/"
+source = "license file in the itsdangerous 2.2.0 wheel"
+
+[reviewed."jinja2"]
+declared = "License :: OSI Approved :: BSD License"
+license = "BSD-3-Clause"
+audited_version = "3.1.6"
+evidence = "https://pypi.org/project/jinja2/3.1.6/"
+source = "license file in the jinja2 3.1.6 wheel"
+
+[reviewed."markupsafe"]
+declared = "BSD-3-Clause"
+license = "BSD-3-Clause"
+audited_version = "3.0.4"
+evidence = "https://pypi.org/project/markupsafe/3.0.4/"
+source = "license file in the markupsafe 3.0.4 wheel"
+
+[reviewed."pcre2"]
+declared = "License :: OSI Approved :: BSD License"
+license = "BSD-3-Clause"
+audited_version = "0.7.1"
+evidence = "https://github.com/grtetrault/pcre2.py"
+source = "license file in the pcre2 0.7.1 wheel"
+
+[reviewed."pillow"]
+declared = "MIT-CMU"
+license = "MIT-CMU"
+audited_version = "12.3.0"
+evidence = "https://github.com/python-pillow/Pillow"
+source = "license file in the pillow 12.3.0 wheel"
+bundled = [
+    "FreeType: FTL OR GPL-2.0-or-later",
+]
+
+[reviewed."priority"]
+declared = "License :: OSI Approved :: MIT License"
+license = "MIT"
+audited_version = "2.0.0"
+evidence = "https://pypi.org/project/priority/2.0.0/"
+source = "license file in the priority 2.0.0 wheel"
+
+[reviewed."pyclipper"]
+declared = "License :: OSI Approved; License :: OSI Approved :: MIT License"
+license = "MIT"
+audited_version = "1.4.0"
+evidence = "https://github.com/fonttools/pyclipper"
+source = "license file in the pyclipper 1.4.0 wheel"
+
+[reviewed."pydantic"]
+declared = "MIT"
+license = "MIT"
+audited_version = "2.14.1"
+evidence = "https://github.com/pydantic/pydantic"
+source = "license file in the pydantic 2.14.1 wheel"
+
+[reviewed."pydantic-core"]
+declared = "MIT"
+license = "MIT"
+audited_version = "2.50.1"
+evidence = "https://github.com/pydantic/pydantic"
+source = "license file in the pydantic-core 2.50.1 wheel"
+bundled = [
+    "crate r-efi: MIT OR Apache-2.0 OR LGPL-2.1-or-later",
+]
+
+[reviewed."quart"]
+declared = "MIT"
+license = "MIT"
+audited_version = "0.22.0"
+evidence = "https://pypi.org/project/quart/0.22.0/"
+source = "license file in the quart 0.22.0 wheel"
+
+[reviewed."resvg-py"]
+declared = ""
+license = "MIT"
+audited_version = "0.5.0"
+evidence = "https://github.com/baseplate-admin/resvg-py"
+source = "license file in the resvg-py 0.5.0 wheel"
+
+[reviewed."rtree"]
+declared = "MIT"
+license = "MIT"
+audited_version = "1.4.1"
+evidence = "https://pypi.org/project/rtree/1.4.1/"
+source = "license file in the rtree 1.4.1 wheel"
+
+[reviewed."typing-extensions"]
+declared = "PSF-2.0"
+license = "PSF-2.0"
+audited_version = "4.16.0"
+evidence = "https://github.com/python/typing_extensions"
+source = "license file in the typing-extensions 4.16.0 wheel"
+
+[reviewed."typing-inspection"]
+declared = "MIT"
+license = "MIT"
+audited_version = "0.4.4"
+evidence = "https://github.com/pydantic/typing-inspection"
+source = "license file in the typing-inspection 0.4.4 wheel"
+
+[reviewed."werkzeug"]
+declared = "BSD-3-Clause"
+license = "BSD-3-Clause"
+audited_version = "3.1.9"
+evidence = "https://pypi.org/project/werkzeug/3.1.9/"
+source = "license file in the werkzeug 3.1.9 wheel"
+
+[reviewed."wsproto"]
+declared = "MIT"
+license = "MIT"
+audited_version = "1.3.2"
+evidence = "https://pypi.org/project/wsproto/1.3.2/"
+source = "license file in the wsproto 1.3.2 wheel"
+
+[reviewed."zstandard"]
+declared = "BSD-3-Clause"
+license = "BSD-3-Clause OR GPL-2.0-only"
+audited_version = "1.5.7"
+evidence = "https://github.com/facebook/zstd/blob/v1.5.7/README.md"
+source = "upstream license file at the audited version"
+bundled = [
+    "Zstandard C library: BSD-3-Clause OR GPL-2.0-only",
+    "zstd: BSD-3-Clause OR GPL-2.0-only",
+]
+
+[reviewed."zxing-cpp"]
+declared = "Apache-2.0"
+license = "Apache-2.0"
+audited_version = "3.1.1"
+evidence = "https://github.com/zxing-cpp/zxing-cpp"
+source = "license file in the zxing-cpp 3.1.1 wheel"

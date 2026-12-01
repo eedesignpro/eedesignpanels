@@ -253,6 +253,11 @@ The fast suite leaves out the tests that start a real KiCad. The full suite
 is `python -m unittest discover -s tests`. Some tests need a folder of real
 boards, and they skip unless `EEDESIGNPANELS_CORPUS` names one.
 
+`tests/test_dependency_licenses.py` checks the license of every installed
+dependency, with the `verify` extra, against `licenses/dependencies.toml`. It
+fails on a dependency that is not in that list, on a changed declared license,
+and on a license that limits use. It needs `packaging` installed.
+
 To build the KiCad package file from `kicad_plugin/`:
 
 ```
