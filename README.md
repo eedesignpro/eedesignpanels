@@ -258,6 +258,10 @@ dependency, with the `verify` extra, against `licenses/dependencies.toml`. It
 fails on a dependency that is not in that list, on a changed declared license,
 and on a license that limits use. It needs `packaging` installed.
 
+`eedesigncore_usage/fast-suite.json` records the eedesigncore code that the fast suite runs
+at the pinned eedesigncore version. eedesigncore's `scripts/consumer_impact.py` compares it
+with a new eedesigncore release before the pin moves. Record it again after each pin move.
+
 To build the KiCad package file from `kicad_plugin/`:
 
 ```
