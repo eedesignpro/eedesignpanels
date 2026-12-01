@@ -71,13 +71,13 @@ from pathlib import Path
 # dependencies in a second place goes stale silently. `tests/test_runtime_bootstrap.py` asserts this version against
 # `pyproject.toml` at the repository root so the two cannot drift.
 ENGINE_DISTRIBUTION = "eedesignpanels"
-ENGINE_VERSION = "0.1.0"
+ENGINE_VERSION = "0.2.0"
 
 # The board library, pinned exactly. It must equal the engine's own pin in
 # `pyproject.toml` at the repository root: pip refuses the fill when the two disagree,
 # so a drift is a loud failure and never a silent mix.
 CORE_DISTRIBUTION = "eedesigncore"
-CORE_VERSION = "0.38.0"
+CORE_VERSION = "0.46.3"
 
 # What the engine pulls in, for the error message only, so a failure names
 # what is missing. The engine's name alone tells a user nothing. Not used to
@@ -90,7 +90,7 @@ ENGINE_NEEDS = (CORE_DISTRIBUTION, "pydantic", "zstandard")
 # plus the plugin version in `metadata.json`, and the engine version above is
 # the same number; `tools/build_package_file.py` refuses to build a package
 # file when any of them disagree.
-RELEASE_TAG = "v0.1.0"
+RELEASE_TAG = "v0.2.0"
 
 # The public sources, as pip direct references. Two fixed archives at fixed
 # tags, so a plugin release names exactly what it installs. The engine is the

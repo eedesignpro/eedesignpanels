@@ -39,8 +39,8 @@ pull requests.
 | Plugin first run | an internet connection, or a local folder of wheel files |
 | Administrator rights | not needed |
 
-The engine and the plugin have one version number. Release `v0.1.0` holds
-engine `0.1.0` and plugin `0.1.0`.
+The engine and the plugin have one version number. Release `v0.2.0` holds
+engine `0.2.0` and plugin `0.2.0`.
 
 ## Install the KiCad plugin
 
@@ -66,8 +66,8 @@ This takes about a minute and happens once.
 
 | Part | Source |
 |---|---|
-| `eedesignpanels` engine | the source archive of this repository at the release tag of the plugin, for example `v0.1.0` |
-| `eedesigncore` | the source archive of `https://github.com/eedesignpro/eedesigncore` at tag `v0.38.0` |
+| `eedesignpanels` engine | the source archive of this repository at the release tag of the plugin, for example `v0.2.0` |
+| `eedesigncore` | the source archive of `https://github.com/eedesignpro/eedesigncore` at tag `v0.46.3` |
 | Other Python packages, for example `pydantic` | the Python package index that pip uses, PyPI by default |
 
 After the download, the plugin compares the engine version with the version
@@ -95,19 +95,19 @@ same KiCad version. Run these commands in a Command Prompt:
 1. Build the wheel of `eedesigncore` from its release tag:
 
 ```
-"C:\Program Files\KiCad\10.0\bin\python.exe" -m pip wheel --no-deps -w eedesignpanels-wheels "eedesigncore @ https://github.com/eedesignpro/eedesigncore/archive/refs/tags/v0.38.0.zip"
+"C:\Program Files\KiCad\10.0\bin\python.exe" -m pip wheel --no-deps -w eedesignpanels-wheels "eedesigncore @ https://github.com/eedesignpro/eedesigncore/archive/refs/tags/v0.46.3.zip"
 ```
 
 2. Build the wheel of the engine from the release tag of the plugin:
 
 ```
-"C:\Program Files\KiCad\10.0\bin\python.exe" -m pip wheel --no-deps -w eedesignpanels-wheels "eedesignpanels @ https://github.com/eedesignpro/eedesignpanels/archive/refs/tags/v0.1.0.zip"
+"C:\Program Files\KiCad\10.0\bin\python.exe" -m pip wheel --no-deps -w eedesignpanels-wheels "eedesignpanels @ https://github.com/eedesignpro/eedesignpanels/archive/refs/tags/v0.2.0.zip"
 ```
 
 3. Download the wheels of every other package that the two need:
 
 ```
-"C:\Program Files\KiCad\10.0\bin\python.exe" -m pip download --only-binary :all: --find-links eedesignpanels-wheels -d eedesignpanels-wheels eedesigncore==0.38.0 eedesignpanels==0.1.0
+"C:\Program Files\KiCad\10.0\bin\python.exe" -m pip download --only-binary :all: --find-links eedesignpanels-wheels -d eedesignpanels-wheels eedesigncore==0.46.3 eedesignpanels==0.2.0
 ```
 
 Copy the folder to the computer with no internet connection. Then:
@@ -123,7 +123,7 @@ setx EEDESIGNPANELS_WHEEL_FOLDER "D:\eedesignpanels-wheels"
 3. Run the plugin. It installs from the folder and uses no network.
 
 The tag and the two versions in these commands are the ones that plugin
-release `0.1.0` expects. Each plugin release states them in
+release `0.2.0` expects. Each plugin release states them in
 `kicad_plugin/plugins/runtime.py`, as `RELEASE_TAG`, `ENGINE_VERSION`, and
 `CORE_VERSION`.
 
@@ -134,8 +134,8 @@ The engine runs headless, with no KiCad window, on any system with Python
 engine pins that exact version:
 
 ```
-python -m pip install "eedesigncore @ git+https://github.com/eedesignpro/eedesigncore@v0.38.0"
-python -m pip install "eedesignpanels @ git+https://github.com/eedesignpro/eedesignpanels@v0.1.0"
+python -m pip install "eedesigncore @ git+https://github.com/eedesignpro/eedesigncore@v0.46.3"
+python -m pip install "eedesignpanels @ git+https://github.com/eedesignpro/eedesignpanels@v0.2.0"
 ```
 
 Then:
@@ -168,7 +168,7 @@ The `stage` setting selects what a build does:
 The `verify` extra adds the gerber comparison tools, for development:
 
 ```
-python -m pip install "eedesignpanels[verify] @ git+https://github.com/eedesignpro/eedesignpanels@v0.1.0"
+python -m pip install "eedesignpanels[verify] @ git+https://github.com/eedesignpro/eedesignpanels@v0.2.0"
 ```
 
 ## Where it writes

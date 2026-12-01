@@ -599,7 +599,9 @@ class ADoubleClickEndToEnd(unittest.TestCase):
             code = self._run([str(self.board)])
         message = shown.call_args[0][0]
         self.assertEqual(code, launcher.EXIT_PROBLEM)
-        self.assertNotIn("99", message)
+        # The exit code as a number of its own. A temporary folder name in the
+        # message can hold the digits "99" by chance.
+        self.assertNotRegex(message, r"99")
         self.assertIn("something gave way", message)
 
     def test_a_missing_bootstrap_file_is_a_sentence(self):

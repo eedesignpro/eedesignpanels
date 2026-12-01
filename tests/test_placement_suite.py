@@ -468,7 +468,10 @@ class ResolveBeforeTheTurnTest(unittest.TestCase):
     def test_resolved_content_leaves_the_source_alone(self):
         board = Board.from_string(UPRIGHT_BOARD)
         resolved = upright.resolved_content(board, 180.0)
-        self.assertEqual(resolved.items, 1)
+        # The fixture is a KiCad 9 footprint with one field. eedesigncore reads it as
+        # KiCad 10 does, with the mandatory Value, Datasheet and Description fields
+        # added, so every field of the footprint is an item.
+        self.assertEqual(resolved.items, len(board.footprints[0].properties))
         self.assertEqual(resolved.footprints, 1)
         self.assertEqual(resolved.turn_deg, 180.0)
         self.assertFalse(board.footprints[0].properties[0].unlocked)
@@ -479,7 +482,8 @@ class ResolveBeforeTheTurnTest(unittest.TestCase):
 
     def test_a_footprint_with_nothing_upright_is_carried_by_reference(self):
         board = Board.from_string(UPRIGHT_BOARD)
-        board.footprints[0].properties[0].unlocked = True
+        for field in board.footprints[0].properties:
+            field.unlocked = True
         resolved = upright.resolved_content(board, 180.0)
         self.assertFalse(resolved.changed)
         self.assertIs(resolved.board.footprints[0], board.footprints[0])
@@ -490,8 +494,9 @@ class ResolveBeforeTheTurnTest(unittest.TestCase):
         # and takes no change on a turn. So there is nothing to fold.
         board = Board.from_string(UPRIGHT_BOARD)
         children = upright.upright_children(board.footprints[0])
+        # Only fields: the mandatory fields KiCad 10 adds, and no text box.
         self.assertEqual([type(child).__name__ for child in children],
-                         ["Property"])
+                         ["Property"] * len(board.footprints[0].properties))
 
 
 # A footprint whose Reference is held upright and stored at 270 - the shape the
@@ -922,50 +927,28 @@ class BuildTest(unittest.TestCase):
 
 
 class UpstreamDivergenceTest(unittest.TestCase):
-    """The pad angle a turned copy writes is NOT what KiCad writes.
+    """The pad angle a turned copy writes is the one KiCad writes.
 
-    **This test asserts the WRONG value on purpose.** The fix belongs in the
-    library; a local workaround here would fork the library's behaviour and
-    hide the defect from its other users.
-
-    The defect: `eedesigncore:pcb/transform.py:268`
-    does `pad.angle = pad.angle + rotation.angle` with no normalisation, citing
-    `PADSTACK::SetOrientation` (padstack.h:345) as storing it raw. The cited
-    source does the opposite - `m_orientation.Normalize()` at padstack.h:348 -
-    and `PAD::Rotate` routes through it (pad.cpp:2155-2161). So KiCad writes 90
-    where we write 450, and omits the angle entirely where we write 360
-    (writer 1688-1690, `GetOrientation().IsZero()`).
-
-    Consequence, stated plainly: a rotated panel's pads parse and render, and a
-    KiCad RESAVE changes those bytes. Determinism of OUR builds is unaffected -
-    the same input still gives the same output, which is fenced elsewhere in
-    this file.
-
-    WHEN THE FIX LANDS THIS TEST FAILS, which is the point of it.
+    eedesigncore up to 0.43 stored `pad.angle + rotation.angle` with no
+    normalisation, so a turned panel wrote 450 where KiCad writes 90, and 360
+    where KiCad omits the angle. This class held that defect as a fence. It is
+    fixed upstream (eedesigncore 0.44.0, as `PADSTACK::SetOrientation`, which
+    normalises to [0, 360)), and these cases now hold the KiCad behaviour.
     """
 
-    def test_a_pad_angle_is_written_unnormalised(self):
+    def test_a_pad_angle_is_written_normalised(self):
         board = Board.from_string(PAD_BOARD)
         footprint = board.footprints[0]
         self.assertEqual(footprint.pads[0].angle, 270.0)
         rotate_footprint(footprint, 180.0)
-        self.assertEqual(
-            footprint.pads[0].angle, 450.0,
-            "The upstream defect has been FIXED: eedesigncore now normalises a "
-            "rotated pad angle to [0, 360) the way PADSTACK::SetOrientation "
-            "does. Delete this fence and assert 90.0 instead.",
-        )
+        self.assertEqual(footprint.pads[0].angle, 90.0)
 
-    def test_a_full_circle_is_written_where_kicad_omits_the_angle(self):
+    def test_a_full_circle_reads_zero_as_kicad_does(self):
         board = Board.from_string(PAD_BOARD)
         footprint = board.footprints[0]
         footprint.pads[0].angle = 180.0
         rotate_footprint(footprint, 180.0)
-        self.assertEqual(
-            footprint.pads[0].angle, 360.0,
-            "The upstream defect has been FIXED: a pad turned onto zero now reads "
-            "0 and the writer omits it, as KiCad does. Delete this fence.",
-        )
+        self.assertEqual(footprint.pads[0].angle, 0.0)
 
     def test_our_own_build_is_still_deterministic_over_it(self):
         # The divergence is against a KiCad resave, not against ourselves.

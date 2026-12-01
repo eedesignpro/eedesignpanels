@@ -5,4 +5,4 @@ import ``wx`` and must not import ``pcbnew``; ``eedesigncore`` is the only
 reader and writer of board data.
 """
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"

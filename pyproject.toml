@@ -8,7 +8,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "eedesignpanels"
-version = "0.1.0"
+version = "0.2.0"
 description = "Headless, reproducible fabrication panel builder for KiCad 10 boards"
 # The registry page is the first thing anybody sees of this package, and twine
 # warns about the empty one.
@@ -20,9 +20,9 @@ classifiers = [
 ]
 dependencies = [
     # The board library: every stage reads and writes the board through it.
-    "eedesigncore==0.38.0",
+    "eedesigncore==0.46.3",
     # config.py and preview/actions.py import it directly. The pin is the
-    # version eedesigncore 0.38.0 resolves to, inside its own range.
+    # version eedesigncore 0.46.3 resolves to, inside its own range.
     "pydantic==2.14.1",
 ]
 

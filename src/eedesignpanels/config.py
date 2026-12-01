@@ -7,7 +7,7 @@ bad config is a clear message and no output rather than a broken panel.
 ```json
 {
   "revision": 1,
-  "written_by": "eedesignpanels 0.1.0",
+  "written_by": "eedesignpanels 0.2.0",
   "source_board": "../board.kicad_pcb",
   "stage": "build_panel",
   "grid": { "columns": 2, "rows": 3, "gap_mm": 3.0,

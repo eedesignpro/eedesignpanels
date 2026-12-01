@@ -22,7 +22,7 @@ import wx
 from .kicad_door import run_eedesignpanels
 from .runner import warm_kicad_cli
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 _PLUGIN_DIR = os.path.dirname(os.path.abspath(__file__))
 

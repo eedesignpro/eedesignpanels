@@ -20,7 +20,7 @@ and the rails. Most settings that keep their default are left out here.
 ```json
 {
   "revision": 1,
-  "written_by": "eedesignpanels 0.1.0",
+  "written_by": "eedesignpanels 0.2.0",
   "source_board": "../board.kicad_pcb",
   "stage": "build_panel",
   "grid": { "columns": 2, "rows": 2, "gap_mm": 3.0 },

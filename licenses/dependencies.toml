@@ -52,8 +52,8 @@ source = "license file in the click 8.5.1 wheel"
 [reviewed."eedesigncore"]
 declared = "License :: OSI Approved :: GNU General Public License v3 or later (GPLv3+)"
 license = "GPL-3.0-or-later"
-audited_version = "0.38.0"
-evidence = "https://github.com/eedesignpro/eedesigncore/blob/v0.38.0/LICENSE"
+audited_version = "0.46.3"
+evidence = "https://github.com/eedesignpro/eedesigncore/blob/v0.46.3/LICENSE"
 source = "our own package; it ports KiCad C++ and ships KiCad newstroke font data"
 
 [reviewed."flask"]
